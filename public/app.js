@@ -107,7 +107,7 @@ function setStep(n, focus = true) {
   if (focus) {
     const h = $(`h-${n}`);
     h.focus({ preventScroll: true });
-    h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    h.scrollIntoView({ behavior: (matchMedia('(prefers-reduced-motion: reduce)').matches || /(^| )calm( |$)/.test(document.documentElement.getAttribute('data-pm-a11y')||'')) ? 'auto' : 'smooth', block: 'start' });
   }
 }
 
