@@ -92,10 +92,8 @@
 .mp-checks li[data-ok="false"] .mp-checks__mark { background: var(--pm-color-status-warning); color: var(--pm-color-text-on-accent); }
 .mp-checks__detail { display: block; color: var(--pm-color-text-secondary); }
 
-.mp-details { border: 1px solid var(--pm-color-border-subtle); border-radius: var(--pm-radius-md); padding: var(--pm-space-3) var(--pm-space-4); }
-.mp-details summary { cursor: pointer; font-weight: var(--pm-font-weight-semibold); font-size: var(--pm-type-small-size); min-height: var(--pm-space-6); }
-.mp-details[open] summary { margin-bottom: var(--pm-space-2); }
-.mp-details p + p { margin-top: var(--pm-space-2); }
+/* "What the AI read" panels are the design system's Accordion (.pm-accordion) */
+#out-read > * + * { margin-top: var(--pm-space-2); }
 
 /* ---- content ---- */
 .mp-quote { padding: var(--pm-space-4); border-left: 2px solid var(--pm-color-accent-primary); background: var(--pm-color-surface-tint); border-radius: 0 var(--pm-radius-md) var(--pm-radius-md) 0; display: grid; gap: var(--pm-space-2); }

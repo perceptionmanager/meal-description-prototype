@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
   <!-- Shared perceptionmanager design system, pinned to a release (v0.8.1): bump the commit to take updates. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.15.1/dist/tokens.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.15.1/dist/components.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.15.1/dist/shell.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@0f60157/dist/tokens.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@0f60157/dist/components.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@0f60157/dist/shell.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="pg-menu-review">
@@ -105,9 +105,9 @@
             <textarea class="mp-input mp-textarea" rows="4" maxlength="400" data-role="desc"></textarea>
           </div>
           <ul class="mp-checks" data-role="checks" aria-label="Fix before approving" hidden></ul>
-          <details class="mp-details">
+          <details class="pm-accordion">
             <summary>What the AI read</summary>
-            <p class="mp-small">The meal name and ingredient list in the table, plus the rules: plain restaurant-menu wording, 22 to 38 words, only these ingredients, nothing about flying or where the meal is eaten, no dietary, health or sourcing claims. Nothing else.</p>
+            <div class="pm-accordion__body"><p class="mp-small">The meal name and ingredient list in the table, plus the rules: plain restaurant-menu wording, 22 to 38 words, only these ingredients, nothing about flying or where the meal is eaten, no dietary, health or sourcing claims. Nothing else.</p></div>
           </details>
           <div class="mp-actions">
             <button type="button" class="pm-btn pm-btn--ghost" data-role="regen">Draft again</button>
@@ -167,9 +167,9 @@
           </div>
         </div>
         <ul class="mp-checks" id="pair-checks" aria-label="Fix before approving" hidden></ul>
-        <details class="mp-details">
+        <details class="pm-accordion">
           <summary>What the AI read</summary>
-          <p class="mp-small">The approved description, the ingredient list and the wine list with tasting notes. It may only choose a wine from this list, or say none fits.</p>
+          <div class="pm-accordion__body"><p class="mp-small">The approved description, the ingredient list and the wine list with tasting notes. It may only choose a wine from this list, or say none fits.</p></div>
         </details>
         <div class="mp-actions">
           <button type="button" class="pm-btn pm-btn--primary" id="approve-2" disabled>Approve and publish</button>
@@ -186,9 +186,9 @@
       <div class="pm-card mp-menu" id="out-menu"></div>
       <ul class="mp-small mp-muted mp-prov" id="provenance" aria-label="Who approved what"></ul>
 
-      <details class="mp-details">
+      <details class="pm-accordion">
         <summary>What the AI read for this menu</summary>
-        <div id="out-read"></div>
+        <div class="pm-accordion__body"><div id="out-read"></div></div>
       </details>
       <div class="mp-actions">
         <button type="button" class="pm-btn pm-btn--ghost" id="restart">Start over</button>
@@ -203,7 +203,7 @@
 
 </div>
 
-<script src="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.15.1/dist/shell.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@0f60157/dist/shell.js" defer></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>
