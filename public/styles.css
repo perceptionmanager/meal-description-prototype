@@ -31,8 +31,6 @@
 .mp-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .mp-field { display: grid; gap: var(--pm-space-2); }
 .mp-labelrow { display: flex; align-items: center; justify-content: space-between; gap: var(--pm-space-3); flex-wrap: wrap; }
-/* the source tag and the character count (when it shows) travel together, so the row keeps its two-part layout */
-.mp-labelrow__end { display: inline-flex; align-items: center; gap: var(--pm-space-3); flex-wrap: wrap; }
 .mp-label { display: block; font-weight: var(--pm-font-weight-semibold); font-size: var(--pm-type-small-size); color: var(--pm-color-text-secondary); margin-bottom: var(--pm-space-2); }
 .mp-labelrow .mp-label, .mp-field > .mp-label { margin-bottom: 0; }
 .mp-hint { font-size: var(--pm-type-small-size); color: var(--pm-color-text-tertiary); }

@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
   <!-- Shared perceptionmanager design system, pinned to a release (v0.8.1): bump the commit to take updates. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@7179c622b7cf37c2b9f2eba01ab3c5f34e41072a/dist/tokens.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@7179c622b7cf37c2b9f2eba01ab3c5f34e41072a/dist/components.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@7179c622b7cf37c2b9f2eba01ab3c5f34e41072a/dist/shell.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@61975cc81cab2c2bef8f24d42e4ebf8d813f636a/dist/tokens.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@61975cc81cab2c2bef8f24d42e4ebf8d813f636a/dist/components.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@61975cc81cab2c2bef8f24d42e4ebf8d813f636a/dist/shell.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="pg-menu-review">
@@ -100,12 +100,9 @@
           <div class="mp-field" data-pm-field>
             <div class="mp-labelrow">
               <label class="mp-label" data-role="desc-label">Customer-facing description (you can edit it)</label>
-              <span class="mp-labelrow__end">
-                <span class="pm-tag" data-role="source"></span>
-                <span class="pm-field__count"></span>
-              </span>
+              <span class="pm-tag" data-role="source"></span>
             </div>
-            <textarea class="pm-textarea" rows="4" maxlength="400" data-role="desc" data-pm-count="typing"></textarea>
+            <textarea class="pm-textarea" rows="4" maxlength="400" data-role="desc" data-pm-count></textarea>
           </div>
           <ul class="mp-checks" data-role="checks" aria-label="Fix before approving" hidden></ul>
           <details class="pm-accordion">
@@ -161,18 +158,12 @@
         <p class="mp-note" id="pair-note" hidden></p>
         <div id="reasons-block">
           <div class="mp-field" data-pm-field>
-            <div class="mp-labelrow">
-              <label class="mp-label" for="reason-1">Why it works, first reason</label>
-              <span class="pm-field__count"></span>
-            </div>
-            <input class="pm-input" id="reason-1" type="text" maxlength="200" autocomplete="off" data-pm-count="typing">
+            <label class="mp-label" for="reason-1">Why it works, first reason</label>
+            <input class="pm-input" id="reason-1" type="text" maxlength="200" autocomplete="off" data-pm-count>
           </div>
           <div class="mp-field" data-pm-field>
-            <div class="mp-labelrow">
-              <label class="mp-label" for="reason-2">Why it works, second reason</label>
-              <span class="pm-field__count"></span>
-            </div>
-            <input class="pm-input" id="reason-2" type="text" maxlength="200" autocomplete="off" data-pm-count="typing">
+            <label class="mp-label" for="reason-2">Why it works, second reason</label>
+            <input class="pm-input" id="reason-2" type="text" maxlength="200" autocomplete="off" data-pm-count>
           </div>
         </div>
         <ul class="mp-checks" id="pair-checks" aria-label="Fix before approving" hidden></ul>
@@ -212,7 +203,7 @@
 
 </div>
 
-<script src="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@7179c622b7cf37c2b9f2eba01ab3c5f34e41072a/dist/shell.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@61975cc81cab2c2bef8f24d42e4ebf8d813f636a/dist/shell.js" defer></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>
