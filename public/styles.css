@@ -38,11 +38,7 @@
 .mp-actions { display: flex; flex-wrap: wrap; gap: var(--pm-space-3); align-items: center; }
 @media (max-width: 860px) { .mp-actions .pm-btn--tertiary { width: auto; } }
 
-.mp-alert {
-  padding: var(--pm-space-3) var(--pm-space-4); border-radius: var(--pm-radius-md);
-  background: var(--pm-color-status-warning-subtle); border: 1px solid var(--pm-color-status-warning-border);
-  color: var(--pm-color-text-primary); font-size: var(--pm-type-small-size);
-}
+/* alerts are the design system's .pm-alert--warning */
 .mp-note { padding: var(--pm-space-3) var(--pm-space-4); border-radius: var(--pm-radius-md); background: var(--pm-color-surface-tint-strong); border: 1px solid var(--pm-color-border-subtle); font-size: var(--pm-type-small-size); }
 
 /* "Fix before approving" lists are the design system's Validation (.pm-validation) */
