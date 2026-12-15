@@ -88,11 +88,13 @@ const stepDone = (n) => (n === 1 ? bothApproved() : n === 2 ? Boolean(S.pair.app
 const reachable = (n) => n === 1 || (n === 2 && bothApproved()) || (n === 3 && bothApproved() && Boolean(S.pair.approved));
 
 function paintNav() {
-  document.querySelectorAll('.mp-progress__item').forEach((b) => {
+  document.querySelectorAll('.pm-step-indicator__item').forEach((b) => {
     const i = Number(b.dataset.step);
     b.disabled = !reachable(i);
     if (i === S.step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     b.dataset.done = String(stepDone(i));
+    const doneText = b.querySelector('[data-role="done-text"]');
+    if (doneText) doneText.textContent = stepDone(i) ? ', done' : '';
   });
   $('continue').disabled = !bothApproved();
   $('continue-hint').hidden = bothApproved();
@@ -221,6 +223,7 @@ function resetDescription(slot) {
   const m = S.meals[slot];
   m.description = ''; m.aiDescription = ''; m.descSource = '';
   R[slot].desc.value = '';
+  R[slot].desc.dispatchEvent(new Event('pm:count'));
   R[slot].block.hidden = true;
 }
 
@@ -228,6 +231,7 @@ function showDescription(slot, text, source) {
   const m = S.meals[slot];
   m.description = text; m.descSource = source;
   R[slot].desc.value = text;
+  R[slot].desc.dispatchEvent(new Event('pm:count'));
   R[slot].block.hidden = false;
   R[slot].pane.open = true;
   updateDescription(slot);
@@ -318,6 +322,7 @@ function renderStep2() {
   sel.value = S.pair.wineId;
   $('reason-1').value = S.pair.reasons[0];
   $('reason-2').value = S.pair.reasons[1];
+  ['reason-1', 'reason-2'].forEach((id) => $(id).dispatchEvent(new Event('pm:count')));
   $('pair-block').hidden = !S.pair.shown;
   updatePair();
 }
@@ -359,6 +364,8 @@ async function suggest(btn) {
     $('pair-select').value = S.pair.wineId;
     $('reason-1').value = S.pair.reasons[0];
     $('reason-2').value = S.pair.reasons[1];
+    ['reason-1', 'reason-2'].forEach((id) => $(id).dispatchEvent(new Event('pm:count')));
+  ['reason-1', 'reason-2'].forEach((id) => $(id).dispatchEvent(new Event('pm:count')));
     showPair();
     say(j.wineId ? 'Pairing suggested. Review it before approving.' : 'The AI found no good match on this list. You can still pick a wine yourself.');
     $('pair-select').focus();
@@ -469,7 +476,7 @@ function bindStep3() {
 function bindShell() {
   $('reviewer-pill').textContent = `Menu reviewer: ${PEOPLE.reviewer}`;
   $('owner-pill').textContent = `Menu owner: ${PEOPLE.owner}`;
-  document.querySelectorAll('.mp-progress__item').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('.pm-step-indicator__item').forEach((b) => b.addEventListener('click', () => {
     const n = Number(b.dataset.step);
     if (reachable(n)) setStep(n);
   }));

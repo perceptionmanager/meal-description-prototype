@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
   <!-- Shared perceptionmanager design system, pinned to a release (v0.8.1): bump the commit to take updates. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.16.0/dist/tokens.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.16.0/dist/components.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.16.0/dist/shell.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@ae5fc56ee0d3d20b91df51ef654a3e27b9deeefd/dist/tokens.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@ae5fc56ee0d3d20b91df51ef654a3e27b9deeefd/dist/components.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@ae5fc56ee0d3d20b91df51ef654a3e27b9deeefd/dist/shell.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="pg-menu-review">
@@ -60,10 +60,10 @@
     </section>
 
     <div class="pm-wrap mp-tool">
-    <ol class="mp-progress" id="progress" aria-label="Review steps">
-      <li><button type="button" class="mp-progress__item" data-step="1"><span class="mp-progress__num" aria-hidden="true">1</span><span><span class="mp-progress__name">Review descriptions</span><span class="mp-progress__role">Menu reviewer</span></span></button></li>
-      <li><button type="button" class="mp-progress__item" data-step="2"><span class="mp-progress__num" aria-hidden="true">2</span><span><span class="mp-progress__name">Choose pairing</span><span class="mp-progress__role">Menu owner</span></span></button></li>
-      <li><button type="button" class="mp-progress__item" data-step="3"><span class="mp-progress__num" aria-hidden="true">3</span><span><span class="mp-progress__name">Published menu</span><span class="mp-progress__role">Read only</span></span></button></li>
+    <ol class="pm-step-indicator" id="progress" aria-label="Review steps">
+      <li><button type="button" class="pm-step-indicator__item" data-step="1"><span class="pm-step-indicator__num" aria-hidden="true">1</span><span><span class="pm-step-indicator__name">Review descriptions<span class="pm-visually-hidden" data-role="done-text"></span></span><span class="pm-step-indicator__sub">Menu reviewer</span></span></button></li>
+      <li><button type="button" class="pm-step-indicator__item" data-step="2"><span class="pm-step-indicator__num" aria-hidden="true">2</span><span><span class="pm-step-indicator__name">Choose pairing<span class="pm-visually-hidden" data-role="done-text"></span></span><span class="pm-step-indicator__sub">Menu owner</span></span></button></li>
+      <li><button type="button" class="pm-step-indicator__item" data-step="3"><span class="pm-step-indicator__num" aria-hidden="true">3</span><span><span class="pm-step-indicator__name">Published menu<span class="pm-visually-hidden" data-role="done-text"></span></span><span class="pm-step-indicator__sub">Read only</span></span></button></li>
     </ol>
 
     <p class="mp-sr" id="status" role="status" aria-live="polite"></p>
@@ -97,12 +97,15 @@
       <div class="mp-review">
         <div class="mp-alert" role="alert" data-role="alert" hidden></div>
         <div class="mp-review__block" data-role="block" hidden>
-          <div class="mp-field">
+          <div class="mp-field" data-pm-field>
             <div class="mp-labelrow">
               <label class="mp-label" data-role="desc-label">Customer-facing description (you can edit it)</label>
-              <span class="pm-tag" data-role="source"></span>
+              <span class="mp-labelrow__end">
+                <span class="pm-tag" data-role="source"></span>
+                <span class="pm-field__count"></span>
+              </span>
             </div>
-            <textarea class="mp-input mp-textarea" rows="4" maxlength="400" data-role="desc"></textarea>
+            <textarea class="mp-input mp-textarea" rows="4" maxlength="400" data-role="desc" data-pm-count></textarea>
           </div>
           <ul class="mp-checks" data-role="checks" aria-label="Fix before approving" hidden></ul>
           <details class="pm-accordion">
@@ -157,13 +160,19 @@
         </div>
         <p class="mp-note" id="pair-note" hidden></p>
         <div id="reasons-block">
-          <div class="mp-field">
-            <label class="mp-label" for="reason-1">Why it works, first reason</label>
-            <input class="mp-input" id="reason-1" type="text" maxlength="200" autocomplete="off">
+          <div class="mp-field" data-pm-field>
+            <div class="mp-labelrow">
+              <label class="mp-label" for="reason-1">Why it works, first reason</label>
+              <span class="pm-field__count"></span>
+            </div>
+            <input class="mp-input" id="reason-1" type="text" maxlength="200" autocomplete="off" data-pm-count>
           </div>
-          <div class="mp-field">
-            <label class="mp-label" for="reason-2">Why it works, second reason</label>
-            <input class="mp-input" id="reason-2" type="text" maxlength="200" autocomplete="off">
+          <div class="mp-field" data-pm-field>
+            <div class="mp-labelrow">
+              <label class="mp-label" for="reason-2">Why it works, second reason</label>
+              <span class="pm-field__count"></span>
+            </div>
+            <input class="mp-input" id="reason-2" type="text" maxlength="200" autocomplete="off" data-pm-count>
           </div>
         </div>
         <ul class="mp-checks" id="pair-checks" aria-label="Fix before approving" hidden></ul>
@@ -203,7 +212,7 @@
 
 </div>
 
-<script src="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.16.0/dist/shell.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@ae5fc56ee0d3d20b91df51ef654a3e27b9deeefd/dist/shell.js" defer></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -16,31 +16,7 @@
 .mp-small { font-size: var(--pm-type-small-size); line-height: var(--pm-type-small-line-height); }
 .mp-muted { color: var(--pm-color-text-tertiary); }
 
-/* ---- progress ---- */
-.mp-progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--pm-space-2); }
-.mp-progress__item {
-  width: 100%; min-height: var(--pm-layout-target-min);
-  display: flex; align-items: center; gap: var(--pm-space-3); text-align: left;
-  padding: var(--pm-space-3) var(--pm-space-4);
-  background: var(--pm-color-surface-tint); color: var(--pm-color-text-secondary);
-  border: 1px solid var(--pm-color-border-subtle); border-radius: var(--pm-radius-md);
-  font: inherit; cursor: pointer;
-  transition: border-color var(--pm-motion-hover), background-color var(--pm-motion-hover);
-}
-.mp-progress__item:hover:not(:disabled) { border-color: var(--pm-color-border-interactive-hover); }
-.mp-progress__item:disabled { opacity: .55; cursor: not-allowed; }
-.mp-progress__item[aria-current="step"] { border-color: var(--pm-color-border-accent); background: var(--pm-color-accent-primary-subtle); color: var(--pm-color-text-primary); }
-.mp-progress__num {
-  flex: none; width: var(--pm-space-8); height: var(--pm-space-8); display: grid; place-items: center;
-  border-radius: 50%; border: 1px solid var(--pm-color-border-strong);
-  font-family: var(--pm-font-family-display); font-size: var(--pm-type-small-size);
-}
-.mp-progress__item[data-done="true"] .mp-progress__num { background: var(--pm-color-accent-primary); border-color: transparent; color: var(--pm-color-text-on-accent); }
-.mp-progress__name { display: block; font-weight: var(--pm-font-weight-semibold); font-size: var(--pm-type-small-size); }
-.mp-progress__role { display: block; font-size: var(--pm-type-caption-size); color: var(--pm-color-text-tertiary); }
-@media (max-width: 640px) {
-  .mp-progress { grid-template-columns: 1fr; }
-}
+/* ---- progress: the design system's Step indicator (.pm-step-indicator) ---- */
 
 /* ---- panels ---- */
 .mp-panel { display: grid; gap: var(--pm-space-5); }
@@ -55,6 +31,8 @@
 .mp-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .mp-field { display: grid; gap: var(--pm-space-2); }
 .mp-labelrow { display: flex; align-items: center; justify-content: space-between; gap: var(--pm-space-3); flex-wrap: wrap; }
+/* the source tag and the character count (when it shows) travel together, so the row keeps its two-part layout */
+.mp-labelrow__end { display: inline-flex; align-items: center; gap: var(--pm-space-3); flex-wrap: wrap; }
 .mp-label { display: block; font-weight: var(--pm-font-weight-semibold); font-size: var(--pm-type-small-size); color: var(--pm-color-text-secondary); margin-bottom: var(--pm-space-2); }
 .mp-labelrow .mp-label, .mp-field > .mp-label { margin-bottom: 0; }
 .mp-hint { font-size: var(--pm-type-small-size); color: var(--pm-color-text-tertiary); }
