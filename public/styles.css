@@ -36,19 +36,6 @@
 .mp-label { display: block; font-weight: var(--pm-font-weight-semibold); font-size: var(--pm-type-small-size); color: var(--pm-color-text-secondary); margin-bottom: var(--pm-space-2); }
 .mp-labelrow .mp-label, .mp-field > .mp-label { margin-bottom: 0; }
 .mp-hint { font-size: var(--pm-type-small-size); color: var(--pm-color-text-tertiary); }
-.mp-input {
-  width: 100%; min-height: var(--pm-layout-target-min);
-  padding: var(--pm-space-3) var(--pm-space-4);
-  background: var(--pm-color-surface-sunken); color: var(--pm-color-text-primary);
-  border: 1px solid var(--pm-color-border-strong); border-radius: var(--pm-radius-md);
-  font: inherit; font-size: var(--pm-type-body-size);
-  transition: border-color var(--pm-motion-hover);
-}
-.mp-input:hover { border-color: var(--pm-color-border-interactive-hover); }
-.mp-input:focus-visible { outline-offset: 0; border-color: var(--pm-color-focus-ring); }
-.mp-input[aria-invalid="true"] { border-color: var(--pm-color-status-error); }
-.mp-textarea { resize: vertical; line-height: var(--pm-font-line-height-relaxed); }
-.mp-select { appearance: none; padding-right: var(--pm-space-10); background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 1.25rem) 50%, calc(100% - 0.9rem) 50%; background-size: 0.35rem 0.35rem; background-repeat: no-repeat; }
 
 .mp-actions { display: flex; flex-wrap: wrap; gap: var(--pm-space-3); align-items: center; }
 @media (max-width: 860px) { .mp-actions .pm-btn--tertiary { width: auto; } }

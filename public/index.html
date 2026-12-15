@@ -105,7 +105,7 @@
                 <span class="pm-field__count"></span>
               </span>
             </div>
-            <textarea class="mp-input mp-textarea" rows="4" maxlength="400" data-role="desc" data-pm-count></textarea>
+            <textarea class="pm-textarea" rows="4" maxlength="400" data-role="desc" data-pm-count="typing"></textarea>
           </div>
           <ul class="mp-checks" data-role="checks" aria-label="Fix before approving" hidden></ul>
           <details class="pm-accordion">
@@ -156,7 +156,7 @@
             <label class="mp-label" for="pair-select">Pairing</label>
             <span class="pm-tag" id="pair-source"></span>
           </div>
-          <select class="mp-input mp-select" id="pair-select" aria-describedby="pair-checks"></select>
+          <div class="pm-select"><select id="pair-select" aria-describedby="pair-checks"></select></div>
         </div>
         <p class="mp-note" id="pair-note" hidden></p>
         <div id="reasons-block">
@@ -165,14 +165,14 @@
               <label class="mp-label" for="reason-1">Why it works, first reason</label>
               <span class="pm-field__count"></span>
             </div>
-            <input class="mp-input" id="reason-1" type="text" maxlength="200" autocomplete="off" data-pm-count>
+            <input class="pm-input" id="reason-1" type="text" maxlength="200" autocomplete="off" data-pm-count="typing">
           </div>
           <div class="mp-field" data-pm-field>
             <div class="mp-labelrow">
               <label class="mp-label" for="reason-2">Why it works, second reason</label>
               <span class="pm-field__count"></span>
             </div>
-            <input class="mp-input" id="reason-2" type="text" maxlength="200" autocomplete="off" data-pm-count>
+            <input class="pm-input" id="reason-2" type="text" maxlength="200" autocomplete="off" data-pm-count="typing">
           </div>
         </div>
         <ul class="mp-checks" id="pair-checks" aria-label="Fix before approving" hidden></ul>

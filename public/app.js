@@ -135,13 +135,13 @@ const canApprove = (slot) => {
 function renderTable() {
   const rows = SLOTS.flatMap((slot) => {
     const m = S.meals[slot.id];
-    const sel = el('select', { class: 'mp-input mp-select', 'data-slot': slot.id, 'data-field': 'meal', 'aria-label': `${slot.label}: meal` },
+    const sel = el('select', { 'data-slot': slot.id, 'data-field': 'meal', 'aria-label': `${slot.label}: meal` },
       ...presets(slot.id).map((p) => el('option', { value: p.id, text: p.name, selected: m.mealId === p.id })));
     const box = el('input', { type: 'checkbox', class: 'mp-check', id: `ap-${slot.id}`, 'data-slot': slot.id, 'data-act': 'approve', 'aria-label': `${slot.label}: description approved` });
     return [
       el('tr', { 'data-slot': slot.id },
         el('th', { scope: 'row', 'data-label': 'Course' }, el('div', { class: 'mp-stack' }, el('span', { text: slot.label }), el('span', { class: 'pm-tag mp-coursetag', text: slot.pairing ? 'Wine: menu owner chooses' : 'No wine pairing' }))),
-        el('td', { 'data-label': 'Meal' }, sel),
+        el('td', { 'data-label': 'Meal' }, el('div', { class: 'pm-select' }, sel)),
         el('td', { 'data-label': 'Ingredients' }, el('ul', { class: 'mp-inglist' }, ...ingredients(slot.id).map((i) => el('li', { text: i })))),
         el('td', { 'data-label': 'Description' }, el('div', { class: 'mp-rowacts' },
           el('button', { type: 'button', class: 'pm-btn pm-btn--primary', 'data-slot': slot.id, 'data-act': 'draft', 'aria-label': `${slot.label}: draft with AI`, text: 'Draft with AI' }),
