@@ -45,15 +45,7 @@
 }
 .mp-note { padding: var(--pm-space-3) var(--pm-space-4); border-radius: var(--pm-radius-md); background: var(--pm-color-surface-tint-strong); border: 1px solid var(--pm-color-border-subtle); font-size: var(--pm-type-small-size); }
 
-.mp-checks { display: grid; gap: var(--pm-space-2); margin: var(--pm-space-3) 0 var(--pm-space-4); padding: 0; list-style: none; }
-.mp-checks li { display: grid; grid-template-columns: auto 1fr; gap: var(--pm-space-3); align-items: start; font-size: var(--pm-type-small-size); }
-.mp-checks__mark {
-  width: var(--pm-space-5); height: var(--pm-space-5); display: grid; place-items: center; border-radius: 50%;
-  font-size: var(--pm-type-caption-size); font-weight: var(--pm-font-weight-bold); margin-top: 1px;
-}
-.mp-checks li[data-ok="true"] .mp-checks__mark { background: var(--pm-color-status-success); color: var(--pm-color-text-on-accent); }
-.mp-checks li[data-ok="false"] .mp-checks__mark { background: var(--pm-color-status-warning); color: var(--pm-color-text-on-accent); }
-.mp-checks__detail { display: block; color: var(--pm-color-text-secondary); }
+/* "Fix before approving" lists are the design system's Validation (.pm-validation) */
 
 /* "What the AI read" panels are the design system's Accordion (.pm-accordion) */
 #out-read > * + * { margin-top: var(--pm-space-2); }
@@ -132,7 +124,6 @@
 .mp-rowpane > summary { display: flex; flex-wrap: wrap; gap: var(--pm-space-3); align-items: center; padding: var(--pm-space-3) var(--pm-space-4); cursor: pointer; font-weight: var(--pm-font-weight-semibold); min-height: 44px; }
 .mp-rowpane__status { font-weight: var(--pm-font-weight-regular, 400); color: var(--pm-color-text-secondary); }
 .mp-rowpane .mp-review { display: grid; gap: var(--pm-space-4); padding: 0 var(--pm-space-4) var(--pm-space-4); }
-.mp-checks li { display: block; padding-left: var(--pm-space-3); border-left: 3px solid var(--pm-color-status-warning); }
 @media (max-width: 760px) { .mp-table td:not([data-label])::before { display: none; } .mp-table tbody tr.mp-detailrow { padding-top: 0; } }
 .mp-rowpane > summary { list-style: none; }
 .mp-rowpane > summary::-webkit-details-marker { display: none; }
